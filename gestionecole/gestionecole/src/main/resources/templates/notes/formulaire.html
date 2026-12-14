@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::contenu}, 'notes')}">
+<head><title>Saisie de note | ScolaPro</title></head>
+<body>
+<div th:fragment="contenu" style="max-width: 640px;">
+
+    <h1 class="h3 mb-1">Saisie d'une note</h1>
+    <p class="text-body-secondary mb-4">
+        <i class="bi bi-person"></i>
+        <strong th:text="${etudiant.nom + ' ' + etudiant.prenom}">Étudiant</strong>
+        · <span th:text="${etudiant.matricule}">MAT</span>
+        · <span th:text="${etudiant.filiere.nom}">Filière</span>
+    </p>
+
+    <form th:action="@{/notes/nouveau}" th:object="${form}" method="post"
+          class="card card-body shadow-sm border-0" novalidate>
+        <input type="hidden" th:field="*{etudiantId}">
+
+        <div class="mb-3">
+            <label for="matiereId" class="form-label">Matière *</label>
+            <select th:field="*{matiereId}" class="form-select" th:errorclass="is-invalid">
+                <option value="">-- Choisir une matière --</option>
+                <option th:each="m : ${matieres}" th:value="${m.id}"
+                        th:text="${m.nom} + ' (coef. ' + ${m.coefficient} + ')'">Matière</option>
+            </select>
+            <div class="invalid-feedback" th:errors="*{matiereId}">Erreur</div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label d-block">Type d'évaluation *</label>
+            <div class="form-check form-check-inline" th:each="t : ${types}">
+                <input class="form-check-input" type="radio" th:field="*{type}" th:value="${t}">
+                <label class="form-check-label" th:for="${#ids.prev('type')}" th:text="${t.libelle}">Devoir</label>
+            </div>
+            <div class="text-danger small" th:errors="*{type}">Erreur</div>
+        </div>
+
+        <div class="mb-4">
+            <label for="valeur" class="form-label">Note sur 20 *</label>
+            <div class="input-group has-validation" style="max-width: 220px;">
+                <input type="number" step="0.25" min="0" max="20" th:field="*{valeur}" class="form-control"
+                       th:errorclass="is-invalid">
+                <span class="input-group-text">/ 20</span>
+                <div class="invalid-feedback" th:errors="*{valeur}">Erreur</div>
+            </div>
+            <div class="form-text">Si une note de ce type existe déjà pour cette matière, elle sera remplacée.</div>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Enregistrer</button>
+            <a th:href="@{/etudiants/{id}/bulletin(id=${etudiant.id})}" class="btn btn-outline-secondary">Annuler</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

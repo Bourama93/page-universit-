@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inscription | ScolaPro</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="auth-page d-flex align-items-center min-vh-100 py-4">
+<main class="container" style="max-width: 520px;">
+    <div class="text-center text-white mb-4">
+        <div class="display-5">🎓</div>
+        <h1 class="h3 fw-bold">Inscription enseignant</h1>
+        <p class="opacity-75">Votre compte sera activé par l'administration.</p>
+    </div>
+
+    <div class="card border-0 shadow">
+        <div class="card-body p-4">
+            <form th:action="@{/inscription}" th:object="${form}" method="post" novalidate>
+                <div class="row">
+                    <div class="col-sm-6 mb-3">
+                        <label for="prenom" class="form-label">Prénom</label>
+                        <input type="text" th:field="*{prenom}" class="form-control" th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:errors="*{prenom}">Erreur</div>
+                    </div>
+                    <div class="col-sm-6 mb-3">
+                        <label for="nom" class="form-label">Nom</label>
+                        <input type="text" th:field="*{nom}" class="form-control" th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:errors="*{nom}">Erreur</div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" th:field="*{email}" class="form-control" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{email}">Erreur</div>
+                </div>
+                <div class="mb-3">
+                    <label for="motDePasse" class="form-label">Mot de passe</label>
+                    <input type="password" th:field="*{motDePasse}" class="form-control" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{motDePasse}">Erreur</div>
+                </div>
+                <div class="mb-4">
+                    <label for="confirmation" class="form-label">Confirmer le mot de passe</label>
+                    <input type="password" th:field="*{confirmation}" class="form-control" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{confirmation}">Erreur</div>
+                </div>
+                <button type="submit" class="btn btn-warning w-100 fw-semibold">
+                    <i class="bi bi-person-plus"></i> Créer mon compte
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <p class="text-center text-white mt-3">
+        Déjà inscrit ? <a th:href="@{/connexion}" class="link-light fw-semibold">Se connecter</a>
+    </p>
+</main>
+<script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

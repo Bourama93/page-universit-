@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::contenu}, '')}">
+<head><title>Accès refusé | ScolaPro</title></head>
+<body>
+<div th:fragment="contenu" class="text-center py-5">
+    <div class="display-1 text-danger"><i class="bi bi-shield-lock"></i></div>
+    <h1 class="h3">Accès refusé</h1>
+    <p class="text-body-secondary">Cette action est réservée à l'administration.</p>
+    <a th:href="@{/}" class="btn btn-primary">Retour au tableau de bord</a>
+</div>
+</body>
+</html>

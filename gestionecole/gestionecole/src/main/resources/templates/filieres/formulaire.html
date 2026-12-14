@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::contenu}, 'filieres')}">
+<head><title>Filière | ScolaPro</title></head>
+<body>
+<div th:fragment="contenu" style="max-width: 640px;">
+    <h1 class="h3 mb-4" th:text="${filiere.id == null} ? 'Nouvelle filière' : 'Modifier la filière'">Filière</h1>
+    <form th:action="@{/filieres/enregistrer}" th:object="${filiere}" method="post"
+          class="card card-body shadow-sm border-0" novalidate>
+        <input type="hidden" th:field="*{id}">
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label for="code" class="form-label">Code *</label>
+                <input type="text" th:field="*{code}" class="form-control" th:errorclass="is-invalid" placeholder="INFO">
+                <div class="invalid-feedback" th:errors="*{code}">Erreur</div>
+            </div>
+            <div class="col-md-8 mb-3">
+                <label for="nom" class="form-label">Nom *</label>
+                <input type="text" th:field="*{nom}" class="form-control" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{nom}">Erreur</div>
+            </div>
+        </div>
+        <div class="mb-4">
+            <label for="description" class="form-label">Description</label>
+            <textarea th:field="*{description}" rows="3" class="form-control" th:errorclass="is-invalid"></textarea>
+            <div class="invalid-feedback" th:errors="*{description}">Erreur</div>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Enregistrer</button>
+            <a th:href="@{/filieres}" class="btn btn-outline-secondary">Annuler</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::contenu}, 'etudiants')}">
+<head><title>Bulletin | ScolaPro</title></head>
+<body>
+<div th:fragment="contenu" th:with="e=${bulletin.etudiant}">
+
+    <!-- Boutons (cachés à l'impression) -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 no-print">
+        <a th:href="@{/etudiants}" class="text-decoration-none"><i class="bi bi-arrow-left"></i> Étudiants</a>
+        <div class="d-flex gap-2">
+            <a th:href="@{/notes/nouveau(etudiantId=${e.id})}" class="btn btn-primary">
+                <i class="bi bi-plus-lg"></i> Saisir une note
+            </a>
+            <button type="button" class="btn btn-outline-secondary" onclick="window.print()">
+                <i class="bi bi-printer"></i> Imprimer
+            </button>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+
+            <!-- En-tête du bulletin -->
+            <div class="d-flex flex-wrap justify-content-between gap-3 border-bottom pb-3 mb-3">
+                <div>
+                    <div class="text-uppercase small text-body-secondary">ScolaPro — Bulletin de notes</div>
+                    <h1 class="h4 mb-1" th:text="${e.nom + ' ' + e.prenom}">Nom Prénom</h1>
+                    <div class="small">
+                        Matricule : <strong th:text="${e.matricule}">MAT</strong> ·
+                        Né(e) le <span th:text="${#temporals.format(e.dateNaissance, 'dd/MM/yyyy')}">date</span>
+                    </div>
+                    <div class="small">Filière : <strong th:text="${e.filiere.nom}">Filière</strong></div>
+                </div>
+                <div class="text-end">
+                    <div class="small text-body-secondary">Moyenne générale</div>
+                    <div class="display-6 fw-bold"
+                         th:classappend="${bulletin.admis} ? 'text-success' : 'text-danger'"
+                         th:text="${bulletin.moyenneGenerale != null} ? (${#numbers.formatDecimal(bulletin.moyenneGenerale, 1, 2, 'COMMA')} + ' / 20') : '—'">
+                        12,50 / 20
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tableau des matières -->
+            <div class="table-responsive">
+                <table class="table table-bordered align-middle text-center mb-3">
+                    <thead class="table-light">
+                    <tr>
+                        <th class="text-start">Matière</th>
+                        <th>Coef.</th>
+                        <th>Devoir (40 %)</th>
+                        <th>Examen (60 %)</th>
+                        <th>Moyenne</th>
+                        <th>Points</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="l : ${bulletin.lignes}">
+                        <td class="text-start fw-semibold" th:text="${l.matiere.nom}">Matière</td>
+                        <td th:text="${l.matiere.coefficient}">2</td>
+
+                        <!-- Devoir : la note, ou un lien pour la saisir -->
+                        <td>
+                            <span th:if="${l.noteDevoir != null}"
+                                  th:text="${#numbers.formatDecimal(l.noteDevoir, 1, 2, 'COMMA')}">14,00</span>
+                            <a th:href="@{/notes/nouveau(etudiantId=${e.id}, matiereId=${l.matiere.id}, type='DEVOIR')}"
+                               class="ms-1 small no-print" th:title="${l.noteDevoir != null} ? 'Corriger' : 'Saisir'">
+                                <i class="bi" th:classappend="${l.noteDevoir != null} ? 'bi-pencil' : 'bi-plus-circle'"></i>
+                            </a>
+                        </td>
+
+                        <!-- Examen -->
+                        <td>
+                            <span th:if="${l.noteExamen != null}"
+                                  th:text="${#numbers.formatDecimal(l.noteExamen, 1, 2, 'COMMA')}">12,00</span>
+                            <a th:href="@{/notes/nouveau(etudiantId=${e.id}, matiereId=${l.matiere.id}, type='EXAMEN')}"
+                               class="ms-1 small no-print" th:title="${l.noteExamen != null} ? 'Corriger' : 'Saisir'">
+                                <i class="bi" th:classappend="${l.noteExamen != null} ? 'bi-pencil' : 'bi-plus-circle'"></i>
+                            </a>
+                        </td>
+
+                        <td class="fw-bold"
+                            th:classappend="${l.moyenne != null and l.moyenne < 10} ? 'text-danger'"
+                            th:text="${l.moyenne != null} ? ${#numbers.formatDecimal(l.moyenne, 1, 2, 'COMMA')} : '—'">13,00</td>
+                        <td th:text="${l.points != null} ? ${#numbers.formatDecimal(l.points, 1, 2, 'COMMA')} : '—'">26,00</td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(bulletin.lignes)}">
+                        <td colspan="6" class="text-body-secondary">Aucune matière dans cette filière.</td>
+                    </tr>
+                    </tbody>
+                    <tfoot class="table-light fw-semibold">
+                    <tr>
+                        <td class="text-start">Total des coefficients pris en compte</td>
+                        <td th:text="${bulletin.totalCoefficients}">0</td>
+                        <td colspan="4"></td>
+                    </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <!-- Décision -->
+            <div class="d-flex flex-wrap gap-4 align-items-center">
+                <div>Mention : <strong th:text="${bulletin.mention}">Bien</strong></div>
+                <div th:if="${bulletin.moyenneGenerale != null}">
+                    Décision :
+                    <span class="badge fs-6" th:classappend="${bulletin.admis} ? 'text-bg-success' : 'text-bg-danger'"
+                          th:text="${bulletin.admis} ? 'Admis(e)' : 'Ajourné(e)'">Admis</span>
+                </div>
+                <div class="ms-auto small text-body-secondary"
+                     th:text="'Édité le ' + ${#temporals.format(#temporals.createNow(), 'dd/MM/yyyy à HH:mm')}">date</div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

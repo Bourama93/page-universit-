@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Connexion | ScolaPro</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="auth-page d-flex align-items-center min-vh-100 py-4">
+<main class="container" style="max-width: 420px;">
+    <div class="text-center text-white mb-4">
+        <div class="display-5">🎓</div>
+        <h1 class="h3 fw-bold">ScolaPro</h1>
+        <p class="opacity-75">Espace enseignants et administration</p>
+    </div>
+
+    <div class="card border-0 shadow">
+        <div class="card-body p-4">
+            <div th:if="${param.erreur}" class="alert alert-danger py-2">
+                Email ou mot de passe incorrect, ou compte pas encore activé.
+            </div>
+            <div th:if="${param.deconnexion}" class="alert alert-info py-2">Vous êtes déconnecté.</div>
+            <div th:if="${succes}" class="alert alert-success py-2" th:text="${succes}">Compte créé</div>
+
+            <form th:action="@{/connexion}" method="post">
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                        <input type="email" id="email" name="email" class="form-control" required autofocus>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label for="motDePasse" class="form-label">Mot de passe</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                        <input type="password" id="motDePasse" name="motDePasse" class="form-control" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-warning w-100 fw-semibold">
+                    <i class="bi bi-box-arrow-in-right"></i> Se connecter
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <p class="text-center text-white mt-3">
+        Enseignant sans compte ? <a th:href="@{/inscription}" class="link-light fw-semibold">S'inscrire</a>
+    </p>
+    <p class="text-center small text-white-50">
+        Tests : admin@ecole.ml / admin123 — prof@ecole.ml / prof123
+    </p>
+</main>
+<script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

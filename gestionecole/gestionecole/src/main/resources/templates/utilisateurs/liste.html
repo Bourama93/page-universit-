@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::contenu}, 'utilisateurs')}">
+<head><title>Utilisateurs | ScolaPro</title></head>
+<body>
+<div th:fragment="contenu">
+    <h1 class="h3 mb-3">Utilisateurs</h1>
+    <div class="card shadow-sm border-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                <tr><th>Nom</th><th>Email</th><th>Rôle</th><th>Statut</th><th>Inscrit le</th><th class="text-end">Actions</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="u : ${utilisateurs}"
+                    th:with="soiMeme=${u.email == utilisateurConnecte.email}"
+                    th:classappend="${!u.actif} ? 'table-warning'">
+                    <td class="fw-semibold">
+                        <span th:text="${u.nomComplet}">Nom</span>
+                        <span th:if="${soiMeme}" class="badge text-bg-info ms-1">vous</span>
+                    </td>
+                    <td th:text="${u.email}">email</td>
+                    <td><span class="badge" th:classappend="${u.role.name() == 'ADMIN'} ? 'text-bg-danger' : 'text-bg-primary'"
+                              th:text="${u.role}">ENSEIGNANT</span></td>
+                    <td><span class="badge" th:classappend="${u.actif} ? 'text-bg-success' : 'text-bg-warning'"
+                              th:text="${u.actif} ? 'Actif' : 'En attente / désactivé'">Actif</span></td>
+                    <td class="small" th:text="${#temporals.format(u.dateCreation, 'dd/MM/yyyy')}">date</td>
+                    <td class="text-end text-nowrap">
+                        <th:block th:unless="${soiMeme}">
+                            <form th:action="@{/utilisateurs/{id}/actif(id=${u.id})}" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm"
+                                        th:classappend="${u.actif} ? 'btn-outline-danger' : 'btn-success'"
+                                        th:text="${u.actif} ? 'Désactiver' : 'Activer'">Statut</button>
+                            </form>
+                            <form th:action="@{/utilisateurs/{id}/role(id=${u.id})}" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-outline-primary"
+                                        th:text="${u.role.name() == 'ADMIN'} ? 'Passer ENSEIGNANT' : 'Passer ADMIN'">Rôle</button>
+                            </form>
+                        </th:block>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:fragment="layout(titre, contenu, menuActif)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:replace="${titre}">ScolaPro</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="d-flex">
+
+    <!-- =================== SIDEBAR =================== -->
+    <aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar"
+           aria-labelledby="sidebarTitre">
+
+        <div class="offcanvas-header border-bottom border-secondary">
+            <h5 class="offcanvas-title text-white" id="sidebarTitre">🎓 ScolaPro</h5>
+            <button type="button" class="btn-close btn-close-white"
+                    data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Fermer"></button>
+        </div>
+
+        <div class="offcanvas-body d-flex flex-column p-0">
+            <a th:href="@{/}" class="sidebar-brand d-none d-lg-flex">🎓 ScolaPro</a>
+
+            <ul class="nav flex-column px-2 py-2">
+                <li class="sidebar-titre">Général</li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${menuActif == 'dashboard'} ? 'active'" th:href="@{/}">
+                        <i class="bi bi-speedometer2"></i> Tableau de bord
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${menuActif == 'etudiants'} ? 'active'" th:href="@{/etudiants}">
+                        <i class="bi bi-mortarboard"></i> Étudiants
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:classappend="${menuActif == 'notes'} ? 'active'" th:href="@{/notes}">
+                        <i class="bi bi-journal-check"></i> Notes
+                    </a>
+                </li>
+
+                <th:block th:if="${estAdmin}">
+                    <li class="sidebar-titre">Administration</li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:classappend="${menuActif == 'filieres'} ? 'active'" th:href="@{/filieres}">
+                            <i class="bi bi-diagram-3"></i> Filières
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:classappend="${menuActif == 'matieres'} ? 'active'" th:href="@{/matieres}">
+                            <i class="bi bi-book"></i> Matières
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:classappend="${menuActif == 'utilisateurs'} ? 'active'" th:href="@{/utilisateurs}">
+                            <i class="bi bi-people"></i> Utilisateurs
+                            <span th:if="${nbComptesEnAttente > 0}" class="badge rounded-pill text-bg-danger ms-auto"
+                                  th:text="${nbComptesEnAttente}">1</span>
+                        </a>
+                    </li>
+                </th:block>
+            </ul>
+
+            <div class="mt-auto p-3 small text-secondary">TP Spring Boot</div>
+        </div>
+    </aside>
+
+    <!-- =================== PARTIE DROITE =================== -->
+    <div class="flex-grow-1 d-flex flex-column min-vh-100" style="min-width: 0;">
+
+        <nav class="navbar bg-white border-bottom px-3 sticky-top">
+            <button class="btn btn-outline-secondary d-lg-none" type="button"
+                    data-bs-toggle="offcanvas" data-bs-target="#sidebar"
+                    aria-controls="sidebar" aria-label="Ouvrir le menu">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div class="ms-auto dropdown" th:if="${utilisateurConnecte != null}">
+                <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2"
+                        type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <span class="avatar"
+                          th:text="${#strings.toUpperCase(#strings.substring(utilisateurConnecte.prenom, 0, 1))}">A</span>
+                    <span class="d-none d-sm-inline" th:text="${utilisateurConnecte.nomComplet}">Prénom Nom</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                    <li><span class="dropdown-item-text small text-body-secondary"
+                              th:text="${utilisateurConnecte.email}">email</span></li>
+                    <li><span class="dropdown-item-text">
+                        <span class="badge" th:classappend="${estAdmin} ? 'text-bg-danger' : 'text-bg-primary'"
+                              th:text="${utilisateurConnecte.role}">ENSEIGNANT</span>
+                    </span></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <form th:action="@{/deconnexion}" method="post">
+                            <button type="submit" class="dropdown-item text-danger">
+                                <i class="bi bi-box-arrow-right"></i> Se déconnecter
+                            </button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <main class="p-3 p-md-4 flex-grow-1">
+            <div th:if="${succes}" class="alert alert-success alert-dismissible fade show no-print" role="alert">
+                <i class="bi bi-check-circle"></i> <span th:text="${succes}">Succès</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+            </div>
+            <div th:if="${erreur}" class="alert alert-danger alert-dismissible fade show no-print" role="alert">
+                <i class="bi bi-exclamation-triangle"></i> <span th:text="${erreur}">Erreur</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+            </div>
+
+            <div th:replace="${contenu}">Contenu de la page</div>
+        </main>
+
+        <footer class="text-center small text-body-secondary py-3 border-top bg-white">
+            ScolaPro – TP Spring Boot
+        </footer>
+    </div>
+</div>
+
+<script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

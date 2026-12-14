@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Corrigé — Diagrammes de cas d’utilisation</title>
+<meta name="claude:search" content="Corrigé des 10 exercices UML sur le diagramme de cas d’utilisation : acteurs, cas, relations include, extend et généralisation, avec un diagramme dessiné pour chaque exercice. Page de correction pour débutants, aussi appelée solutions d’exercices use case.">
+<style>
+:root{--bg:#fff;--fg:#1f2937;--mut:#6b7280;--ac:#1e3a8a;--el:#eef2ff;--bd:#c7d2fe;--card:#f8fafc;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111827;--fg:#e5e7eb;--mut:#9ca3af;--ac:#93c5fd;--el:#1e293b;--bd:#475569;--card:#1f2937;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111827;--fg:#e5e7eb;--mut:#9ca3af;--ac:#93c5fd;--el:#1e293b;--bd:#475569;--card:#1f2937;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:21px;color:var(--ac);margin:8px 0 4px}
+h2{font-size:16px;color:var(--ac);margin:0 0 6px}
+section{border-top:1px solid var(--bd);padding-top:16px;margin-top:22px}
+p,ul{margin:5px 0}ul{padding-left:20px}
+.n{color:var(--mut);font-size:13px}
+svg{width:100%;height:auto;display:block;margin-top:10px;background:var(--card);border-radius:8px}
+svg text{fill:var(--fg);font:12.5px system-ui,sans-serif;text-anchor:middle}
+svg .s{fill:none;stroke:var(--ac);stroke-width:1.5}
+svg .e{fill:var(--el);stroke:var(--ac);stroke-width:1.2}
+svg .l{stroke:var(--fg);stroke-width:1.2;fill:none}
+svg .d{stroke-dasharray:5 3}
+svg .k{font-style:italic;font-size:10.5px;stroke:var(--card);stroke-width:3px;paint-order:stroke}
+svg .t{font-weight:600;fill:var(--ac);text-anchor:start}
+</style></head><body><main id="m">
+<h1>Corrigé — Diagrammes de cas d’utilisation</h1>
+<p class="n">Trait plein = association. Pointillé = «include» (du cas de base vers le cas inclus) ou «extend» (de l’extension vers le cas de base). Triangle vide = généralisation (vers le parent).</p>
+</main>
+<script>
+const R=(d,k)=>{const[tt,H,N,L,B]=d,b=B||[60,10,340,H-20];
+let s=`<svg viewBox="-16 0 496 ${H}" role="img"><defs><marker id="a${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1L9 5L1 9" class="l"/></marker><marker id="g${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto"><path d="M1 1L9 5L1 9z" class="l" style="fill:var(--bg)"/></marker></defs><rect class="s" x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="6"/><text class="t" x="${b[0]+8}" y="${b[1]+16}">${tt}</text>`;
+const C=(n,t)=>{const[r,q]=n[0]=='a'?[14,30]:[72,21],dx=t[2]-n[2],dy=t[3]-n[3],f=1/Math.hypot(dx/r,dy/q);return[n[2]+dx*f,n[3]+dy*f]};
+L.forEach(([i,j,y])=>{const p=N[i],q=N[j],[x1,y1]=C(p,q),[x2,y2]=C(q,p);
+s+=`<line class="l${y=='i'||y=='e'?' d':''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"${y?` marker-end="url(#${y=='g'?'g':'a'}${k})"`:''}/>`;
+if(y=='i'||y=='e')s+=`<text class="k" x="${(x1+x2)/2}" y="${(y1+y2)/2-4}">«${y=='i'?'include':'extend'}»</text>`});
+const T=(l,x,y)=>{const a=l.split('|');return a.map((p,i)=>`<text x="${x}" y="${y+(i-(a.length-1)/2)*14+4}">${p}</text>`).join('')};
+N.forEach(([t,l,x,y,u])=>{if(t=='a'){const a=l.split('|'),y0=u?y-36-(a.length-1)*13:y+42;
+s+=`<g class="l"><circle cx="${x}" cy="${y-21}" r="7"/><path d="M${x} ${y-14}V${y+8}M${x-12} ${y-8}H${x+12}M${x} ${y+8}L${x-10} ${y+27}M${x} ${y+8}L${x+10} ${y+27}"/></g>`+a.map((p,i)=>`<text x="${x}" y="${y0+i*13}">${p}</text>`).join('')}
+else s+=`<ellipse class="e" cx="${x}" cy="${y}" rx="72" ry="21"/>`+T(l,x,y)});
+return s+'</svg>'};
+const D=[
+["Distributeur de boissons",260,[['a','Client',28,150],['a','Technicien',432,185],['u','Acheter|une boisson',230,75],['u','Réapprovisionner|la machine',230,150],['u','Récupérer l’argent|de la caisse',230,225]],[[0,2,''],[1,3,''],[1,4,'']]],
+["Bibliothèque",370,[['a','Adhérent',28,100],['a','Bibliothécaire',432,255],['u','Rechercher|un livre',230,60],['u','Réserver|un livre',230,125],['u','Enregistrer|un emprunt',230,190],['u','Enregistrer|un retour',230,255],['u','Ajouter un livre|au catalogue',230,320]],[[0,2,''],[0,3,''],[1,4,''],[1,5,''],[1,6,'']]],
+["GAB",260,[['a','Client',28,140],['a','Système|bancaire',432,100],['u','Retirer|de l’argent',140,70],['u','Consulter|son solde',140,140],['u','Déposer|de l’argent',140,210],['u','S’authentifier',320,140]],[[0,2,''],[0,3,''],[0,4,''],[2,5,'i'],[3,5,'i'],[4,5,'i'],[1,5,''],[1,2,'']]],
+["Boutique en ligne",330,[['a','Visiteur',28,90],['a','Client',432,130],['a','Banque',432,270],['u','Consulter|le catalogue',230,55],['u','Créer|un compte',140,125],['u','Passer|une commande',320,130],['u','Payer|la commande',320,215],['u','Utiliser|un code promo',140,215]],[[0,3,''],[0,4,''],[1,3,''],[1,5,''],[5,6,'i'],[7,5,'e'],[2,6,'']]],
+["Plateforme scolaire",345,[['a','Utilisateur',28,55,1],['a','Élève',100,130],['a','Enseignant',100,205],['a','Administrateur',100,280],['u','Se connecter',300,55],['u','Consulter|ses notes',300,130],['u','Saisir|les notes',300,205],['u','Gérer|les comptes',300,280]],[[0,4,''],[1,5,''],[2,6,''],[3,7,''],[1,0,'g'],[2,0,'g'],[3,0,'g']],[150,10,300,325]],
+["Gestion des notes (corrigé)",250,[['a','Professeur',28,97],['a','Élève',432,195],['u','Saisir|les notes',230,65],['u','Modifier|les notes',230,130],['u','Consulter|ses notes',230,195]],[[0,2,''],[0,3,''],[1,4,'']]],
+["Cinéma",270,[['a','Client',28,140],['a','Gérant',432,60],['a','Système|de paiement',432,205],['u','Consulter|les séances',140,60],['u','Réserver|des places',140,140],['u','Ajouter un|menu snack',140,220],['u','Payer|en ligne',320,140],['u','Programmer|les séances',320,60]],[[0,3,''],[0,4,''],[4,6,'i'],[5,4,'e'],[1,7,''],[2,6,'']]],
+["Hôtel",285,[['a','Client',28,70],['a','Réceptionniste',432,150],['u','Réserver|une chambre',140,60],['u','Demander|un lit bébé',140,140],['u','Enregistrer|l’arrivée',320,60],['u','Enregistrer|le départ',320,150],['u','Établir|la facture',320,240]],[[0,2,''],[3,2,'e'],[1,4,''],[1,5,''],[5,6,'i']]],
+["Parking automatique",335,[['a','Automobiliste',28,150],['a','Agent|du parking',432,275],['a','Banque',432,105],['u','Prendre|un ticket',140,55],['u','Payer le|stationnement',140,150],['u','Sortir|du parking',140,245],['u','Payer par|carte bancaire',320,105],['u','Payer|en espèces',320,195],['u','Consulter le taux|d’occupation',320,275]],[[0,3,''],[0,4,''],[0,5,''],[6,4,'g'],[7,4,'g'],[2,6,''],[1,8,'']]],
+["Magasin de pièces de rechange",370,[['a','Magasinier',28,125],['a','Technicien|de maintenance',28,290],['a','Responsable|achats',432,250],['a','Fournisseur',432,315],['u','Réceptionner|les pièces',140,55],['u','Vérifier le|bon de commande',320,55],['u','Sortir|des pièces',140,125],['u','Réaliser|l’inventaire',140,195],['u','Signaler|un écart',320,195],['u','Demander|une pièce',140,290],['u','Passer|une commande',320,285]],[[0,4,''],[0,6,''],[0,7,''],[4,5,'i'],[8,7,'e'],[1,9,''],[2,10,''],[3,10,'']]]
+];
+const E=[
+"<p><b>Acteurs :</b> Client, Technicien (des rôles humains ; la machine est le système, pas un acteur).</p><p><b>Cas :</b> Acheter une boisson (Client) ; Réapprovisionner la machine et Récupérer l’argent de la caisse (Technicien).</p>",
+"<p><b>Acteurs :</b> Adhérent, Bibliothécaire.</p><p><b>Cas :</b> Rechercher un livre, Réserver un livre (Adhérent) ; Enregistrer un emprunt, Enregistrer un retour, Ajouter un livre au catalogue (Bibliothécaire).</p><p><b>4.</b> Non. Être présent au comptoir n’est pas interagir avec le système : seul le bibliothécaire utilise le logiciel pour enregistrer l’emprunt. On ne relie un acteur qu’aux cas où il échange directement avec le système.</p>",
+"<p><b>Acteurs :</b> Client (principal) ; Système bancaire (secondaire).</p><p><b>Cas :</b> Retirer de l’argent, Consulter son solde, Déposer de l’argent, S’authentifier.</p><p><b>3.</b> S’authentifier est une étape commune et obligatoire : relation «include», flèche des trois cas de base vers S’authentifier.</p><p><b>4.</b> Oui, acteur secondaire : c’est un système externe sollicité par le GAB (vérifier le code, autoriser le retrait), il ne déclenche rien.</p>",
+"<p><b>Acteurs :</b> Visiteur, Client, Banque (secondaire).</p><p><b>Cas :</b> Consulter le catalogue, Créer un compte, Passer une commande, Payer la commande, Utiliser un code promo.</p><p><b>2.</b> «include» : le paiement est toujours exécuté. Flèche de Passer une commande vers Payer la commande.</p><p><b>3.</b> «extend» : le code promo est optionnel (seulement si le client en a un). Flèche de Utiliser un code promo vers Passer une commande.</p>",
+"<p><b>Acteurs :</b> Utilisateur (acteur général), Élève, Enseignant, Administrateur.</p><p><b>Cas :</b> Se connecter, Consulter ses notes, Saisir les notes, Gérer les comptes.</p><p><b>2.</b> On crée un acteur parent, Utilisateur, relié une seule fois à Se connecter. Les trois autres acteurs en héritent par généralisation (triangle vide vers le parent).</p>",
+"<p><b>Erreurs :</b></p><ul><li>Élève relié à Professeur : jamais d’association entre deux acteurs.</li><li>« Base de données » : composant interne, pas un acteur.</li><li>« Notes » : pas de verbe, ce n’est pas un service.</li><li>« Cliquer sur Valider » : action d’interface, pas un service rendu.</li><li>« Consulter les notes » est relié à la base de données au lieu de l’Élève, qui n’est relié à aucun cas.</li><li>Le Professeur n’a aucun vrai cas : saisir et modifier les notes manquent.</li></ul><p><b>Diagramme corrigé :</b></p>",
+"<p><b>Acteurs :</b> Client, Gérant (principaux) ; Système de paiement (secondaire).</p><p><b>Cas :</b> Consulter les séances, Réserver des places, Payer en ligne, Ajouter un menu snack, Programmer les séances.</p><p><b>3.</b> «include» : Réserver des places → Payer en ligne (obligatoire). «extend» : Ajouter un menu snack → Réserver des places (optionnel).</p>",
+"<p><b>Acteurs :</b> Client, Réceptionniste.</p><p><b>Cas :</b> Réserver une chambre, Demander un lit bébé, Enregistrer l’arrivée, Enregistrer le départ, Établir la facture.</p><p><b>3.</b> «extend» : Demander un lit bébé → Réserver une chambre (optionnel). «include» : Enregistrer le départ → Établir la facture (obligatoire).</p>",
+"<p><b>Acteurs :</b> Automobiliste, Agent du parking (principaux) ; Banque (secondaire).</p><p><b>Cas :</b> Prendre un ticket, Payer le stationnement, Payer par carte bancaire, Payer en espèces, Sortir du parking, Consulter le taux d’occupation.</p><p><b>3.</b> Par généralisation : chaque mode est « une sorte de » Payer le stationnement (triangle vers le parent). Ce n’est pas un «include» (les deux modes ne sont pas des étapes obligatoires) ni un «extend» (ce n’est pas une option : on choisit l’un ou l’autre). La banque n’intervient que pour le paiement par carte.</p>",
+"<p><b>Acteurs principaux :</b> Magasinier, Technicien de maintenance, Responsable achats. <b>Secondaire :</b> Fournisseur.</p><p><b>Cas :</b> Réceptionner les pièces, Vérifier le bon de commande, Sortir des pièces, Réaliser l’inventaire, Signaler un écart, Demander une pièce, Passer une commande.</p><p><b>3.</b> «include» : Réceptionner les pièces → Vérifier le bon de commande (à chaque réception). «extend» : Signaler un écart → Réaliser l’inventaire (seulement si écart). Le fournisseur reçoit et confirme la commande : il est relié à Passer une commande.</p>"
+];
+const m=document.getElementById('m');
+E.forEach((h,i)=>m.insertAdjacentHTML('beforeend',`<section><h2>Exercice ${i+1} — ${D[i][0].replace(' (corrigé)','')}</h2>${h}${R(D[i],i)}</section>`));
+</script></body></html>

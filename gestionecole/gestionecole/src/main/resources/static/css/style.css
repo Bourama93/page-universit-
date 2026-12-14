@@ -1,0 +1,115 @@
+:root {
+    --sidebar-largeur: 250px;
+    --sidebar-fond: #14213d;
+}
+
+body {
+    background-color: #f1f5f9;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+    background-color: var(--sidebar-fond) !important;
+    color: #cbd5e1;
+}
+
+@media (min-width: 992px) {
+    .sidebar {
+        width: var(--sidebar-largeur);
+        flex-shrink: 0;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+    }
+    .sidebar .offcanvas-body {
+        flex-grow: 1;
+    }
+}
+
+.sidebar-brand {
+    align-items: center;
+    gap: .5rem;
+    padding: 1rem 1.25rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+
+.sidebar-titre {
+    text-transform: uppercase;
+    font-size: .72rem;
+    letter-spacing: .08em;
+    color: #7c8db5;
+    padding: .9rem .75rem .3rem;
+}
+
+.sidebar .nav-link {
+    color: #cbd5e1;
+    border-radius: .5rem;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .55rem .75rem;
+}
+
+.sidebar .nav-link:hover {
+    background-color: rgba(255, 255, 255, .08);
+    color: #fff;
+}
+
+.sidebar .nav-link.active {
+    background-color: #fca311;
+    color: #14213d;
+    font-weight: 600;
+}
+
+/* ---------- Navbar ---------- */
+.avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #14213d;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+/* ---------- Tableau de bord ---------- */
+.card-stat {
+    border: 0;
+    border-left: 4px solid #fca311;
+}
+
+.card-stat .valeur {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+/* ---------- Connexion / inscription ---------- */
+.auth-page {
+    background: linear-gradient(135deg, #14213d, #3a5a99);
+}
+
+/* ---------- Impression du bulletin ---------- */
+@media print {
+    .sidebar, .navbar, footer, .no-print {
+        display: none !important;
+    }
+    main {
+        padding: 0 !important;
+    }
+    body {
+        background: #fff;
+    }
+    .card {
+        box-shadow: none !important;
+        border: 1px solid #999 !important;
+    }
+}

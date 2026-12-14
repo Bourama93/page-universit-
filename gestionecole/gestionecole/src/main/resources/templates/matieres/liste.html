@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::contenu}, 'matieres')}">
+<head><title>Matières | ScolaPro</title></head>
+<body>
+<div th:fragment="contenu">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Matières</h1>
+        <a th:href="@{/matieres/nouveau}" class="btn btn-success"><i class="bi bi-plus-lg"></i> Nouvelle matière</a>
+    </div>
+    <div class="card shadow-sm border-0">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light"><tr><th>Filière</th><th>Matière</th><th class="text-center">Coefficient</th><th class="text-end">Actions</th></tr></thead>
+            <tbody>
+            <tr th:each="m : ${matieres}">
+                <td><span class="badge text-bg-dark" th:text="${m.filiere.code}">INFO</span></td>
+                <td class="fw-semibold" th:text="${m.nom}">Matière</td>
+                <td class="text-center" th:text="${m.coefficient}">2</td>
+                <td class="text-end text-nowrap">
+                    <a th:href="@{/matieres/{id}/modifier(id=${m.id})}" class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></a>
+                    <form th:action="@{/matieres/{id}/supprimer(id=${m.id})}" method="post" class="d-inline"
+                          onsubmit="return confirm('Supprimer cette matière ?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(matieres)}"><td colspan="4" class="text-body-secondary">Aucune matière.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

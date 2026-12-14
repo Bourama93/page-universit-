@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::contenu}, 'etudiants')}">
+<head><title>Étudiants | ScolaPro</title></head>
+<body>
+<div th:fragment="contenu">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h1 class="h3 mb-0">Étudiants</h1>
+        <a th:if="${estAdmin}" th:href="@{/etudiants/nouveau}" class="btn btn-success">
+            <i class="bi bi-person-plus"></i> Nouvel étudiant
+        </a>
+    </div>
+
+    <!-- Recherche + filtre (GET) -->
+    <form th:action="@{/etudiants}" method="get" class="row g-2 mb-3">
+        <div class="col-md-5">
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                <input type="text" name="motCle" th:value="${motCle}" class="form-control" placeholder="Nom, prénom ou matricule…">
+            </div>
+        </div>
+        <div class="col-md-4">
+            <select name="filiereId" class="form-select">
+                <option value="">Toutes les filières</option>
+                <option th:each="f : ${filieres}" th:value="${f.id}" th:text="${f.nom}"
+                        th:selected="${filiereId != null and filiereId == f.id}">Filière</option>
+            </select>
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-outline-primary">Filtrer</button>
+            <a th:href="@{/etudiants}" class="btn btn-outline-secondary">Réinitialiser</a>
+        </div>
+    </form>
+
+    <p class="text-body-secondary small" th:text="${#lists.size(etudiants)} + ' étudiant(s)'">0 étudiant</p>
+
+    <div class="card shadow-sm border-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                <tr><th>Matricule</th><th>Nom</th><th>Filière</th><th>Né(e) le</th><th class="text-end">Actions</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="e : ${etudiants}">
+                    <td><code th:text="${e.matricule}">MAT</code></td>
+                    <td class="fw-semibold" th:text="${e.nom + ' ' + e.prenom}">Nom</td>
+                    <td><span class="badge text-bg-light border" th:text="${e.filiere.code}">INFO</span></td>
+                    <td th:text="${#temporals.format(e.dateNaissance, 'dd/MM/yyyy')}">01/01/2005</td>
+                    <td class="text-end text-nowrap">
+                        <a th:href="@{/etudiants/{id}/bulletin(id=${e.id})}" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-file-earmark-text"></i> Bulletin
+                        </a>
+                        <th:block th:if="${estAdmin}">
+                            <a th:href="@{/etudiants/{id}/modifier(id=${e.id})}" class="btn btn-sm btn-outline-warning" title="Modifier">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <form th:action="@{/etudiants/{id}/supprimer(id=${e.id})}" method="post" class="d-inline"
+                                  onsubmit="return confirm('Supprimer cet étudiant ET toutes ses notes ?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Supprimer">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </th:block>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(etudiants)}">
+                    <td colspan="5" class="text-center text-body-secondary py-4">Aucun étudiant trouvé.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>
